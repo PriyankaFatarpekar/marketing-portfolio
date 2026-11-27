@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { ArrowUpRight } from "lucide-react";
 
 export default function ProjectCard({
   project,
@@ -50,12 +51,10 @@ export default function ProjectCard({
                 </p>
               </div>
 
-              {/* ARROW */}
-              <span
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/60 text-xl text-[#292B29] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#1F6653] group-hover:text-white"
-              >
-                ↗
-              </span>
+         {/* ARROW */}
+<span className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/60 text-[#292B29] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#1F6653] group-hover:text-white">
+  <ArrowUpRight size={20} strokeWidth={1.8} />
+</span>
             </div>
 
             {/* TITLE */}

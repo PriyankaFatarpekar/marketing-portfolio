@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export default function Contact() {
   return (
@@ -20,22 +21,24 @@ export default function Contact() {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="mailto:priyankasanjayfatarpekar@gmail.com"
-              className="rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#171717] transition hover:-translate-y-1"
-            >
-              Email Me →
-            </a>
+  <a
+    href="mailto:priyankasanjayfatarpekar@gmail.com"
+    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#171717] transition hover:-translate-y-1"
+  >
+    Email Me
+    <ArrowRight size={16} strokeWidth={1.8} />
+  </a>
 
-            <a
-              href="https://www.linkedin.com/in/priyanka-fatarpekar-131427263/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold transition hover:bg-white/10"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
+  <a
+    href="https://www.linkedin.com/in/priyanka-fatarpekar-131427263/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold transition hover:bg-white/10"
+  >
+    LinkedIn
+    <ArrowUpRight size={16} strokeWidth={1.8} />
+  </a>
+</div>
         </div>
       </div>
     </section>

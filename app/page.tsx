@@ -28,7 +28,7 @@ export default function Home() {
         <Services />
         <Projects />
         <Skills />
-        <Certifications />
+        {/* <Certifications /> */}
         <Contact />
       </main>
 

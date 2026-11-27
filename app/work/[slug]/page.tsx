@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
+import { ArrowLeft } from "lucide-react";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -42,6 +43,7 @@ export async function generateMetadata({
   };
 }
 
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
@@ -57,12 +59,12 @@ export default async function ProjectPage({ params }: Props) {
 
 
   const glowTheoryCanvaLinks: Record<string, string> = {
-  "Brand Identity": "https://canva.link/tf328n366qy9irz",
-  "Instagram Feed Posts": "https://canva.link/fn6qdu2ea3ktq83",
-  "Instagram Stories": "https://canva.link/tenize0leizvggd",
-  "Promotional Ads": "https://canva.link/o63rxdy3c35h5y3",
-  "Email Marketing": "https://canva.link/h7etuqzoyqpcbjd",
-};
+    "Brand Identity": "https://canva.link/tf328n366qy9irz",
+    "Instagram Feed Posts": "https://canva.link/fn6qdu2ea3ktq83",
+    "Instagram Stories": "https://canva.link/tenize0leizvggd",
+    "Promotional Ads": "https://canva.link/o63rxdy3c35h5y3",
+    "Email Marketing": "https://canva.link/h7etuqzoyqpcbjd",
+  };
 
   const seoScreenshots = [
     {
@@ -114,9 +116,10 @@ export default async function ProjectPage({ params }: Props) {
       <div className="container-width py-10">
         <Link
           href="/#work"
-          className="text-sm font-medium text-[#666660] hover:text-[#1f5c4a]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#666660] transition-colors hover:text-[#1f5c4a]"
         >
-          ← Back to work
+          <ArrowLeft size={16} strokeWidth={1.8} />
+          Back to work
         </Link>
 
         {/* HERO SECTION */}
@@ -144,26 +147,24 @@ export default async function ProjectPage({ params }: Props) {
           )}
 
           {project.cover && (
-            <div
-              className={`relative mt-14 aspect-[16/8] overflow-hidden rounded-[32px] ${project.color}`}
-            >
-              <Image
-                src={project.cover}
-                alt={`${project.title} project cover`}
-                fill
-                sizes="100vw"
-                className="object-cover"
-                priority
-              />
+            <div className="mt-14 overflow-hidden rounded-[32px] bg-white">
+              <div className="relative aspect-[16/8] w-full">
+                <Image
+                  src={project.cover}
+                  alt={`${project.title} project cover`}
+                  fill
+                  sizes="100vw"
+                  className="object-contain"
+                  priority
+                />
+              </div>
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-transparent" />
-
-              <div className="absolute bottom-8 left-8 right-8 sm:bottom-14 sm:left-14 sm:right-14">
-                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-white/90">
+              <div className="border-t border-black/5 px-7 py-7 sm:px-12 sm:py-9">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1f5c4a]">
                   Case Study
                 </span>
 
-                <p className="mt-3 max-w-xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                <p className="mt-3 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-[#292b29] sm:text-4xl">
                   {isSkylineProject
                     ? "Creating a stronger digital presence for real estate."
                     : isLeadGenerationProject
@@ -1164,292 +1165,294 @@ export default async function ProjectPage({ params }: Props) {
           </>
         ) : isGlowTheoryProject ? (
           <>
-            {/* 01 - PROJECT OVERVIEW */}
-            <section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
-                  01 · Project Overview
-                </p>
-              </div>
+     
+{/* 01 - PROJECT OVERVIEW */}
+<section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
+  <div>
+    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
+      01 · Project Overview
+    </p>
+  </div>
 
-              <div className="max-w-3xl">
-                <h2 className="text-3xl font-semibold text-[#603C45]">
-                  Building a skincare brand identity
-                </h2>
+  <div className="max-w-3xl">
+    <h2 className="text-3xl font-semibold text-[#603C45]">
+      Building a skincare brand identity
+    </h2>
 
-                <p className="mt-5 text-base leading-7 text-[#76545B]">
-                  Glow Theory is a self-initiated digital marketing
-                  concept for a fictional UAE skincare brand. The
-                  project explores how brand identity, social media
-                  content, promotional advertising and email marketing
-                  can work together to create a consistent digital
-                  brand experience.
-                </p>
+    <p className="mt-5 text-base leading-7 text-[#76545B]">
+      Glow Theory is a self-initiated digital marketing
+      concept for a fictional UAE skincare brand. The
+      project explores how brand identity, social media
+      content, promotional advertising and email marketing
+      can work together to create a consistent digital
+      brand experience.
+    </p>
 
-                <div className="mt-10 grid gap-5 sm:grid-cols-2">
-                  {[
-                    { label: "Industry", value: "Skincare & Beauty" },
-                    { label: "Target Market", value: "UAE" },
-                    { label: "Target Audience", value: "Women aged 20–35" },
-                    { label: "Brand Personality", value: "Modern & Minimal" },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-2xl bg-white p-6"
-                    >
-                      <p className="text-sm text-[#987780]">
-                        {item.label}
-                      </p>
-                      <p className="mt-2 font-semibold text-[#603C45]">
-                        {item.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+    <div className="mt-10 grid gap-5 sm:grid-cols-2">
+      {[
+        { label: "Industry", value: "Skincare & Beauty" },
+        { label: "Target Market", value: "UAE" },
+        { label: "Target Audience", value: "Women aged 20–35" },
+        { label: "Brand Personality", value: "Modern & Minimal" },
+      ].map((item) => (
+        <div
+          key={item.label}
+          className="rounded-2xl border border-[#EBCBD2] bg-white p-6"
+        >
+          <p className="text-sm text-[#987780]">
+            {item.label}
+          </p>
+          <p className="mt-2 font-semibold text-[#603C45]">
+            {item.value}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 
-            {/* 02 - BRAND IDENTITY */}
-            <section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
-                  02 · Brand Identity
-                </p>
-              </div>
+{/* 02 - BRAND IDENTITY */}
+<section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
+  <div>
+    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
+      02 · Brand Identity
+    </p>
+  </div>
 
-              <div className="max-w-3xl">
-                <h2 className="text-3xl font-semibold text-[#603C45]">
-                  Your Skin. Your Glow. Your Theory.
-                </h2>
+  <div className="max-w-3xl">
+    <h2 className="text-3xl font-semibold text-[#603C45]">
+      Your Skin. Your Glow. Your Theory.
+    </h2>
 
-                <p className="mt-5 text-base leading-7 text-[#76545B]">
-                  Developed a visual identity for Glow Theory with a
-                  soft, elegant and minimal aesthetic. The branding
-                  uses a coordinated colour palette and product
-                  presentation to create a consistent skincare
-                  identity.
-                </p>
+    <p className="mt-5 text-base leading-7 text-[#76545B]">
+      Developed a visual identity for Glow Theory with a
+      soft, elegant and minimal aesthetic. The branding
+      uses a coordinated colour palette and product
+      presentation to create a consistent skincare
+      identity.
+    </p>
 
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {[
-                    { name: "Blush Pink", color: "#F7E6E9" },
-                    { name: "Dusty Rose", color: "#EBCBD2" },
-                    { name: "Warm Beige", color: "#E8DCCF" },
-                    { name: "Soft Cream", color: "#FFF9F5" },
-                    { name: "Muted Rose", color: "#B9828E" },
-                  ].map((item) => (
-                    <div
-                      key={item.name}
-                      className="flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4"
-                    >
-                      <span
-                        className="h-7 w-7 rounded-full border border-black/10"
-                        style={{ backgroundColor: item.color }}
-                      />
-                      <span className="text-sm text-[#76545B]">
-                        {item.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+    <div className="mt-8 flex flex-wrap gap-3">
+      {[
+        { name: "Blush Pink", color: "#F7E6E9" },
+        { name: "Dusty Rose", color: "#EBCBD2" },
+        { name: "Warm Beige", color: "#E8DCCF" },
+        { name: "Soft Cream", color: "#FFF9F5" },
+        { name: "Muted Rose", color: "#B9828E" },
+      ].map((item) => (
+        <div
+          key={item.name}
+          className="flex items-center gap-2 rounded-full border border-[#EBCBD2] bg-white py-2 pl-2 pr-4"
+        >
+          <span
+            className="h-7 w-7 rounded-full border border-black/10"
+            style={{ backgroundColor: item.color }}
+          />
+          <span className="text-sm text-[#76545B]">
+            {item.name}
+          </span>
+        </div>
+      ))}
+    </div>
 
-                <div className="mt-8 rounded-2xl bg-white p-6">
-                  <h3 className="font-semibold text-[#603C45]">
-                    Product Concepts
-                  </h3>
+    <div className="mt-8 rounded-2xl border border-[#EBCBD2] bg-white p-6">
+      <h3 className="font-semibold text-[#603C45]">
+        Product Concepts
+      </h3>
 
-                  <div className="mt-5 space-y-4">
-                    {[
-                      { name: "Glow Boost Serum", price: "AED 89" },
-                      { name: "Dew Drop Moisturizer", price: "AED 75" },
-                      { name: "Pure Balance Cleanser", price: "AED 59" },
-                    ].map((item) => (
-                      <div
-                        key={item.name}
-                        className="flex items-center justify-between border-b border-[#F1E2E5] pb-4 last:border-0 last:pb-0"
-                      >
-                        <p className="text-sm text-[#76545B]">
-                          {item.name}
-                        </p>
-                        <p className="text-sm font-semibold text-[#603C45]">
-                          {item.price}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
+      <div className="mt-5 space-y-4">
+        {[
+          { name: "Glow Boost Serum", price: "AED 89" },
+          { name: "Dew Drop Moisturizer", price: "AED 75" },
+          { name: "Pure Balance Cleanser", price: "AED 59" },
+        ].map((item) => (
+          <div
+            key={item.name}
+            className="flex items-center justify-between border-b border-[#F1E2E5] pb-4 last:border-0 last:pb-0"
+          >
+            <p className="text-sm text-[#76545B]">
+              {item.name}
+            </p>
+            <p className="text-sm font-semibold text-[#603C45]">
+              {item.price}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
 
-            {/* 03 - SOCIAL MEDIA CONTENT */}
-            <section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
-                  03 · Social Media Content
-                </p>
-              </div>
+{/* 03 - SOCIAL MEDIA CONTENT */}
+<section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
+  <div>
+    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
+      03 · Social Media Content
+    </p>
+  </div>
 
-              <div className="max-w-3xl">
-                <h2 className="text-3xl font-semibold text-[#603C45]">
-                  Creating a consistent Instagram presence
-                </h2>
+  <div className="max-w-3xl">
+    <h2 className="text-3xl font-semibold text-[#603C45]">
+      Creating a consistent Instagram presence
+    </h2>
 
-                <p className="mt-5 text-base leading-7 text-[#76545B]">
-                  Designed a collection of Instagram feed posts and
-                  stories to introduce the brand, highlight its
-                  skincare products and communicate promotional
-                  messages through consistent visual content.
-                </p>
+    <p className="mt-5 text-base leading-7 text-[#76545B]">
+      Designed a collection of Instagram feed posts and
+      stories to introduce the brand, highlight its
+      skincare products and communicate promotional
+      messages through consistent visual content.
+    </p>
 
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                  {[
-                    {
-                      title: "Instagram Feed Posts",
-                      description:
-                        "Four portrait-format posts covering product highlights and brand awareness.",
-                    },
-                    {
-                      title: "Instagram Stories",
-                      description:
-                        "Three vertical story designs for brand introduction, product spotlight and a promotional offer.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-2xl bg-white p-6"
-                    >
-                      <h3 className="font-semibold text-[#603C45]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-7 text-[#76545B]">
-                        {item.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+    <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      {[
+        {
+          title: "Instagram Feed Posts",
+          description:
+            "Four portrait-format posts covering product highlights and brand awareness.",
+        },
+        {
+          title: "Instagram Stories",
+          description:
+            "Three vertical story designs for brand introduction, product spotlight and a promotional offer.",
+        },
+      ].map((item) => (
+        <div
+          key={item.title}
+          className="rounded-2xl border border-[#EBCBD2] bg-white p-6"
+        >
+          <h3 className="font-semibold text-[#603C45]">
+            {item.title}
+          </h3>
+          <p className="mt-3 text-sm leading-7 text-[#76545B]">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 
-            {/* 04 - PROMOTIONAL ADS */}
-            <section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
-                  04 · Promotional Advertising
-                </p>
-              </div>
+{/* 04 - PROMOTIONAL ADS */}
+<section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
+  <div>
+    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
+      04 · Promotional Advertising
+    </p>
+  </div>
 
-              <div className="max-w-3xl">
-                <h2 className="text-3xl font-semibold text-[#603C45]">
-                  Designing product-focused promotions
-                </h2>
+  <div className="max-w-3xl">
+    <h2 className="text-3xl font-semibold text-[#603C45]">
+      Designing product-focused promotions
+    </h2>
 
-                <p className="mt-5 text-base leading-7 text-[#76545B]">
-                  Created promotional advertising concepts for two
-                  skincare products, using product-focused visuals,
-                  offer messaging and clear calls to action.
-                </p>
+    <p className="mt-5 text-base leading-7 text-[#76545B]">
+      Created promotional advertising concepts for two
+      skincare products, using product-focused visuals,
+      offer messaging and clear calls to action.
+    </p>
 
-                <div className="mt-8 rounded-2xl bg-white p-6">
-                  <h3 className="font-semibold text-[#603C45]">
-                    Promotional Concepts
-                  </h3>
+    <div className="mt-8 rounded-2xl border border-[#EBCBD2] bg-white p-6">
+      <h3 className="font-semibold text-[#603C45]">
+        Promotional Concepts
+      </h3>
 
-                  <ul className="mt-4 space-y-3 text-sm leading-7 text-[#76545B]">
-                    <li>• Glow Boost Serum promotional ad.</li>
-                    <li>• Dew Drop Moisturizer promotional ad.</li>
-                    <li>• Conceptual GLOW15 discount offer.</li>
-                    <li>• Consistent product branding and visual messaging.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+      <ul className="mt-4 space-y-3 text-sm leading-7 text-[#76545B]">
+        <li>• Glow Boost Serum promotional ad.</li>
+        <li>• Dew Drop Moisturizer promotional ad.</li>
+        <li>• Conceptual GLOW15 discount offer.</li>
+        <li>• Consistent product branding and visual messaging.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-            {/* 05 - EMAIL MARKETING */}
-            <section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
-                  05 · Email Marketing
-                </p>
-              </div>
+{/* 05 - EMAIL MARKETING */}
+<section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
+  <div>
+    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
+      05 · Email Marketing
+    </p>
+  </div>
 
-              <div className="max-w-3xl">
-                <h2 className="text-3xl font-semibold text-[#603C45]">
-                  Building customer communication through email
-                </h2>
+  <div className="max-w-3xl">
+    <h2 className="text-3xl font-semibold text-[#603C45]">
+      Building customer communication through email
+    </h2>
 
-                <p className="mt-5 text-base leading-7 text-[#76545B]">
-                  Designed two email marketing concepts to demonstrate
-                  how a skincare brand can welcome new subscribers
-                  and introduce product promotions through branded
-                  email communication.
-                </p>
+    <p className="mt-5 text-base leading-7 text-[#76545B]">
+      Designed two email marketing concepts to demonstrate
+      how a skincare brand can welcome new subscribers
+      and introduce product promotions through branded
+      email communication.
+    </p>
 
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                  {[
-                    {
-                      title: "Welcome Email",
-                      description:
-                        "An introductory email concept to welcome subscribers and introduce the Glow Theory brand.",
-                    },
-                    {
-                      title: "Product Launch Email",
-                      description:
-                        "A promotional email concept highlighting skincare products and encouraging product discovery.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-2xl bg-white p-6"
-                    >
-                      <h3 className="font-semibold text-[#603C45]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-7 text-[#76545B]">
-                        {item.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+    <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      {[
+        {
+          title: "Welcome Email",
+          description:
+            "An introductory email concept to welcome subscribers and introduce the Glow Theory brand.",
+        },
+        {
+          title: "Product Launch Email",
+          description:
+            "A promotional email concept highlighting skincare products and encouraging product discovery.",
+        },
+      ].map((item) => (
+        <div
+          key={item.title}
+          className="rounded-2xl border border-[#EBCBD2] bg-white p-6"
+        >
+          <h3 className="font-semibold text-[#603C45]">
+            {item.title}
+          </h3>
+          <p className="mt-3 text-sm leading-7 text-[#76545B]">
+            {item.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 
-            {/* 06 - TOOLS */}
-            <section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
-                  06 · Tools & Skills
-                </p>
-              </div>
+{/* 06 - TOOLS */}
+<section className="grid gap-14 border-t border-black/10 py-16 md:grid-cols-[0.5fr_1.5fr]">
+  <div>
+    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B9828E]">
+      06 · Tools & Skills
+    </p>
+  </div>
 
-              <div className="max-w-3xl">
-                <h2 className="text-3xl font-semibold text-[#603C45]">
-                  Tools used across the project
-                </h2>
+  <div className="max-w-3xl">
+    <h2 className="text-3xl font-semibold text-[#603C45]">
+      Tools used across the project
+    </h2>
 
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {[
-                    "Canva",
-                    "Brand Identity",
-                    "Instagram Content",
-                    "Social Media Marketing",
-                    "Promotional Advertising",
-                    "Email Marketing",
-                    "Content Creation",
-                    "Visual Design",
-                  ].map((tool) => (
-                    <span
-                      key={tool}
-                      className="rounded-full border border-[#EBCBD2] bg-white px-5 py-3 text-sm text-[#76545B]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </section>
+    <div className="mt-8 flex flex-wrap gap-3">
+      {[
+        "Canva",
+        "Brand Identity",
+        "Instagram Content",
+        "Social Media Marketing",
+        "Promotional Advertising",
+        "Email Marketing",
+        "Content Creation",
+        "Visual Design",
+      ].map((tool) => (
+        <span
+          key={tool}
+          className="rounded-full border border-[#EBCBD2] bg-white px-5 py-3 text-sm text-[#76545B]"
+        >
+          {tool}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
 
 
-            
+
+
             {/* 07 - CONTENT CALENDAR */}
             <section className="border-t border-black/10 py-16">
               <div className="grid gap-14 md:grid-cols-[0.5fr_1.5fr]">
@@ -1461,7 +1464,8 @@ export default async function ProjectPage({ params }: Props) {
 
                 <div className="max-w-3xl">
                   <h2 className="text-3xl font-semibold text-[#603C45]">
-                    7-Day Instagram Content Calendar
+                    
+                    
                   </h2>
 
                   <p className="mt-5 text-base leading-7 text-[#76545B]">
@@ -1917,30 +1921,30 @@ export default async function ProjectPage({ params }: Props) {
             <div className="mt-12 space-y-16">
               {project.galleryGroups.map((group) => (
                 <section key={group.title}>
-              
-{/* GALLERY HEADING AND CANVA LINK */}
-<div className="mb-7">
-  <h2 className="text-2xl font-semibold text-[#603C45]">
-    {group.title}
-  </h2>
 
-  <p className="mt-2 text-sm text-[#987780]">
-    {group.images.length} creative
-    {group.images.length === 1 ? "" : "s"}
-  </p>
+                  {/* GALLERY HEADING AND CANVA LINK */}
+                  <div className="mb-7">
+                    <h2 className="text-2xl font-semibold text-[#603C45]">
+                      {group.title}
+                    </h2>
 
-  {isGlowTheoryProject && glowTheoryCanvaLinks[group.title] && (
-    <a
-      href={glowTheoryCanvaLinks[group.title]}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#EBCBD2] bg-white px-5 py-3 text-sm font-semibold text-[#76545B] transition hover:bg-[#F1E2E5]"
-    >
-      View on Canva
-      <span aria-hidden="true">↗</span>
-    </a>
-  )}
-</div>
+                    <p className="mt-2 text-sm text-[#987780]">
+                      {group.images.length} creative
+                      {group.images.length === 1 ? "" : "s"}
+                    </p>
+
+                    {isGlowTheoryProject && glowTheoryCanvaLinks[group.title] && (
+                      <a
+                        href={glowTheoryCanvaLinks[group.title]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#EBCBD2] bg-white px-5 py-3 text-sm font-semibold text-[#76545B] transition hover:bg-[#F1E2E5]"
+                      >
+                        View on Canva
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
 
 
                   {/* GALLERY IMAGES */}
@@ -1948,13 +1952,12 @@ export default async function ProjectPage({ params }: Props) {
                     {group.images.map((image) => (
                       <div
                         key={image.src}
-                        className={`relative w-full overflow-hidden rounded-2xl bg-[#FFF9F5] ${
-                          group.title === "Instagram Stories"
+                        className={`relative w-full overflow-hidden rounded-2xl bg-[#FFF9F5] ${group.title === "Instagram Stories"
                             ? "aspect-[9/16]"
                             : group.title === "Email Marketing"
                               ? "aspect-[1/2]"
                               : "aspect-[4/5]"
-                        }`}
+                          }`}
                       >
                         <Image
                           src={image.src}
@@ -1982,13 +1985,12 @@ export default async function ProjectPage({ params }: Props) {
               {project.gallery.map((image) => (
                 <div
                   key={image.src}
-                  className={`relative ${
-                    isLeadGenerationProject
+                  className={`relative ${isLeadGenerationProject
                       ? image.src.includes("story-ad")
                         ? "aspect-[9/16]"
                         : "aspect-[4/5]"
                       : "aspect-[3/4]"
-                  } overflow-hidden rounded-2xl ${project.color}`}
+                    } overflow-hidden rounded-2xl ${project.color}`}
                 >
                   <Image
                     src={image.src}
@@ -2018,14 +2020,14 @@ export default async function ProjectPage({ params }: Props) {
         </div>
 
         {/* BACK TO PROJECTS */}
-        <div className="border-t border-black/10 py-12">
+        {/* <div className="border-t border-black/10 py-12">
           <Link
             href="/#work"
             className="inline-flex items-center gap-3 text-sm font-semibold text-[#1f5c4a] transition-all hover:gap-5"
           >
             ← Explore more projects
           </Link>
-        </div>
+        </div> */}
       </div>
     </main>
   );

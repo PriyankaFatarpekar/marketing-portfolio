@@ -1,4 +1,5 @@
-import { MapPin } from "lucide-react";
+
+import { ArrowRight, MapPin, Users, Palette, TrendingUp } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -28,9 +29,10 @@ export default function Hero() {
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href="#work"
-                className="rounded-full bg-[#1f5c4a] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-1"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1f5c4a] px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-1"
               >
-                View My Work →
+                View My Work
+                <ArrowRight size={16} strokeWidth={1.8} />
               </a>
 
               <a
@@ -47,42 +49,104 @@ export default function Hero() {
                 Based in Sharjah, UAE
               </span>
 
-              <span className="text-[#a3a39b]">→</span>
+              <ArrowRight
+                size={16}
+                strokeWidth={1.8}
+                className="text-[#a3a39b]"
+              />
 
               <span>Open to opportunities in Dubai & Sharjah</span>
             </div>
           </div>
 
-         
-<div className="relative hidden lg:block">
-  <div className="relative ml-auto aspect-square max-w-[440px] overflow-hidden rounded-[40px] bg-[#1f5c4a] p-8">
-    <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full border border-white/20" />
-    <div className="absolute -bottom-20 -left-20 h-60 w-60 rounded-full border border-white/20" />
+          {/* RIGHT SIDE - DIGITAL MARKETING APPROACH */}
+          <div className="relative hidden lg:block">
+            <div className="relative ml-auto max-w-[440px] overflow-hidden rounded-[36px] border border-[#1f5c4a]/10 bg-[#e8f0eb] p-8 shadow-[0_24px_70px_rgba(31,92,74,0.09)]">
 
-    <div className="relative flex h-full flex-col justify-between">
-      <div className="text-sm font-medium text-[#ffffff]">
-        DIGITAL / WEB / GROWTH
-      </div>
+              <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[#1f5c4a]/[0.06]" />
+              <div className="absolute -bottom-20 -left-16 h-56 w-56 rounded-full border border-[#1f5c4a]/10" />
 
-      <div>
-        <p className="text-6xl font-semibold tracking-tight text-white">
-          01
-        </p>
+              <div className="relative">
 
-        <p className="mt-3 max-w-[250px] text-sm leading-6 text-[#ffffff]">
-          Understanding the audience before creating the experience.
-        </p>
-      </div>
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1f5c4a]">
+                    My Approach
+                  </p>
 
-      <div className="flex justify-between border-t border-white/15 pt-5 text-xs text-[#ffffff]">
-        <span>STRATEGY</span>
-        <span>CREATIVE</span>
-        <span>ANALYTICS</span>
-      </div>
-    </div>
-  </div>
-</div>
+                  <span className="rounded-full border border-[#1f5c4a]/15 bg-white/70 px-3 py-1.5 text-[10px] font-semibold tracking-wider text-[#1f5c4a]">
+                    DIGITAL MARKETING
+                  </span>
+                </div>
 
+                <h2 className="mt-10 max-w-[300px] text-3xl font-semibold leading-tight tracking-tight text-[#244b3e]">
+                  From insight to meaningful experiences.
+                </h2>
+
+                <p className="mt-3 max-w-[310px] text-sm leading-6 text-[#61776b]">
+                  Combining audience understanding, creative thinking
+                  and continuous improvement.
+                </p>
+
+                <div className="mt-10 space-y-7">
+
+                  <div className="flex gap-5">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#1f5c4a] shadow-sm">
+                      <Users size={21} strokeWidth={1.7} />
+                    </div>
+
+                    <div className="pt-1">
+                      <p className="text-base font-semibold text-[#244b3e]">
+                        01. Understand
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-[#61776b]">
+                        Explore audience needs, behaviour and goals.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-5">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#1f5c4a] shadow-sm">
+                      <Palette size={21} strokeWidth={1.7} />
+                    </div>
+
+                    <div className="pt-1">
+                      <p className="text-base font-semibold text-[#244b3e]">
+                        02. Create
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-[#61776b]">
+                        Build engaging content and digital experiences.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-5">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#1f5c4a] shadow-sm">
+                      <TrendingUp size={21} strokeWidth={1.7} />
+                    </div>
+
+                    <div className="pt-1">
+                      <p className="text-base font-semibold text-[#244b3e]">
+                        03. Improve
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-[#61776b]">
+                        Review insights and refine digital strategies.
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div className="mt-10 border-t border-[#1f5c4a]/15 pt-5">
+                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-[#557365]">
+                    <span>Strategy</span>
+                    <span>Creativity</span>
+                    <span>Growth</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
 
         </div>
       </div>
