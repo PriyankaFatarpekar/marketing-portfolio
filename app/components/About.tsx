@@ -42,7 +42,7 @@ export default function About() {
               {[
                 ["01", "Web Development", "Professional experience"],
                 ["02", "Digital Marketing", "Building practical skills"],
-                ["03", "Dubai", "Relocating Sept. 2026"],
+                // ["03", "Dubai", "Relocating Sept. 2026"],
               ].map(([number, title, text]) => (
                 <div
                   key={number}
